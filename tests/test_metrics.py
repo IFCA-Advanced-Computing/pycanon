@@ -29,6 +29,15 @@ class TestMetrics:
         )
         assert isinstance(cm, float)
 
+    def test_classification_metric_shuffled_index(self):
+        cm, cm_shuffled = [
+            metrics.classification_metric(
+                self.data_raw, data, self.quasi_ident, self.sens_att
+            )
+            for data in (self.data_anon, self.data_anon.sample(frac=1, random_state=0))
+        ]
+        assert cm == cm_shuffled
+
     def test_discernability_metric(self):
         dm = metrics.discernability_metric(
             self.data_raw, self.data_anon, self.quasi_ident
