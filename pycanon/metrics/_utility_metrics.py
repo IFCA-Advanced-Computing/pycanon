@@ -78,6 +78,7 @@ def classification_metric(
     :return: classification metric.
     :rtype: float
     """
+    data_anon = data_anon.reset_index(drop=True)
     equiv_class = aux_anonymity.get_equiv_class(data_anon, quasi_ident)
     cm = len(data_raw) - len(data_anon)
     for ec in equiv_class:

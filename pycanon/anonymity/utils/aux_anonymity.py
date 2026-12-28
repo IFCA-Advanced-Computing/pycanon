@@ -70,6 +70,7 @@ def aux_calculate_beta(
         database and distance from the proportion in each equivalence class.
     :rtype: np.array and list.
     """
+    data = data.reset_index(drop=True)
     equiv_class = get_equiv_class(data, quasi_ident)
     values = np.unique(data[sens_att_value].values)
     p = np.array([len(data[data[sens_att_value] == s]) / len(data) for s in values])
@@ -102,6 +103,7 @@ def aux_calculate_delta_disclosure(
     :return: delta for the introduced SA.
     :rtype: float.
     """
+    data = data.reset_index(drop=True)
     equiv_class = get_equiv_class(data, quasi_ident)
     values = np.unique(data[sens_att_value].values)
     p = np.array([len(data[data[sens_att_value] == s]) / len(data) for s in values])
@@ -136,6 +138,7 @@ def aux_t_closeness_num(
     :return: t for the introduced SA (numerical).
     :rtype: float.
     """
+    data = data.reset_index(drop=True)
     equiv_class = get_equiv_class(data, quasi_ident)
     values = np.unique(data[sens_att_value].values)
     m = len(values)
@@ -177,6 +180,7 @@ def aux_t_closeness_str(
     :return: t for the introduced SA (categorical).
     :rtype: float.
     """
+    data = data.reset_index(drop=True)
     equiv_class = get_equiv_class(data, quasi_ident)
     values = np.unique(data[sens_att_value].values)
     m = len(values)

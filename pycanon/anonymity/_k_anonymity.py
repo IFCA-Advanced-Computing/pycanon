@@ -75,6 +75,7 @@ def alpha_k_anonymity(
     sens_att = np.array(sens_att)
     aux_functions.check_qi(data, quasi_ident)
     aux_functions.check_sa(data, sens_att)
+    data = data.reset_index(drop=True)
     k_anon = k_anonymity(data, quasi_ident)
     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
     if gen:

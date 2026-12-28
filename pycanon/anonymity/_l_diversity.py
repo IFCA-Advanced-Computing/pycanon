@@ -54,6 +54,7 @@ def l_diversity(
     aux_functions.check_qi(data, quasi_ident)
     aux_functions.check_sa(data, sens_att)
 
+    data = data.reset_index(drop=True)
     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
     l_div = []
     if gen:
@@ -103,6 +104,7 @@ def entropy_l_diversity(
     sens_att = np.array(sens_att)
     aux_functions.check_qi(data, quasi_ident)
     aux_functions.check_sa(data, sens_att)
+    data = data.reset_index(drop=True)
 
     if gen:
         equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
@@ -170,6 +172,7 @@ def recursive_c_l_diversity(
     sens_att = np.array(sens_att)
     aux_functions.check_qi(data, quasi_ident)
     aux_functions.check_sa(data, sens_att)
+    data = data.reset_index(drop=True)
     l_div = l_diversity(data, quasi_ident, sens_att)
     if l_div > 1:
         c_div_aux = []
@@ -237,6 +240,7 @@ def _achieve_l_diversity(
     sens_att = np.array(sens_att)
     aux_functions.check_qi(data, quasi_ident)
     aux_functions.check_sa(data, sens_att)
+    data = data.reset_index(drop=True)
     equiv_class = aux_anonymity.get_equiv_class(data, quasi_ident)
     l_ec = []
     for ec in equiv_class:

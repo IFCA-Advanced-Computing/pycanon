@@ -160,3 +160,19 @@ class TestUnitary:
         data = aux_functions.read_file(self.file_name)
         value = aux_anonymity.aux_t_closeness_str(data, self.qi, self.sa)
         assert isinstance(value, float)
+
+
+class TestShuffledIndex:
+    qi = ["age"]
+    age = [30, 40, 50, 60] * 6
+    cost = [10, 20, 30, 40, 20, 30, 40, 10] * 3
+    data = pd.DataFrame({"age": age, "cost": cost, "disease": map(str, cost)})
+    data = data.sort_values(by=["age", "cost"])
+
+    @pytest.mark.parametrize("sa", ["cost", "disease"])
+    @pytest.mark.parametrize("name", anonymity.__all__)
+    def test_index_is_ignored(self, name, sa):
+        sens_att = [] if name == "k_anonymity" else [[sa]]
+        func = getattr(anonymity, name)
+        expected = func(self.data.reset_index(drop=True), self.qi, *sens_att)
+        assert expected == func(self.data, self.qi, *sens_att)
